@@ -15,9 +15,8 @@ export const ResumesLayout = ({ children }: PropsWithChildren) => {
     <div className="flex min-h-dvh flex-1">
       <Sidebar user={mockUser} />
 
-      {/* Mesa: onde os currículos ficam. O header é uma faixa de papel por cima. */}
-      <div className="sk-desk flex min-w-0 flex-1 flex-col">
-        <header className="sk-paper sticky top-0 z-(--z-sticky) flex h-header shrink-0 items-center gap-3 border-b border-default px-4 shadow-sk-band md:px-8">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-(--z-sticky) flex h-header shrink-0 items-center gap-3 border-b border-default bg-surface px-4 md:px-8">
           {/* No mobile o sidebar some; o símbolo mantém o acesso à home da área logada. */}
           <Link
             href="/resumes"

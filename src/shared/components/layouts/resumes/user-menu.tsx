@@ -13,7 +13,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/primitives/dropdown-menu";
-import { cn } from "@/shared/lib/cn";
 import { getInitials } from "@/shared/utils/get-initials";
 
 export type User = {
@@ -29,22 +28,15 @@ type UserMenuProps = {
 export const UserMenu = ({ user, onSignOut }: UserMenuProps) => {
   return (
     <DropdownMenu>
-      {/* Tecla de grafite: afunda enquanto o menu está aberto. */}
-      <DropdownMenuTrigger
-        className={cn(
-          "sk-key flex w-full items-center gap-3 rounded-lg p-2 text-left shadow-sk-key",
-          "transition-[box-shadow,translate] duration-(--duration-normal)",
-          "hover:[--sk-key-top:var(--sk-key-top-hover)] active:translate-y-px",
-          "data-[state=open]:sk-key-pressed data-[state=open]:translate-y-px data-[state=open]:shadow-sk-key-pressed",
-        )}
-      >
-        <Avatar className="shadow-sk-socket">
+      {/* Afunda levemente enquanto o menu está aberto. */}
+      <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-md p-2 text-left transition-[background-color,box-shadow] hover:bg-sidebar-hover data-[state=open]:sk-well data-[state=open]:shadow-sk-well">
+        <Avatar>
           <AvatarFallback className="sk-enamel text-on-sidebar shadow-sk-coin">
             {getInitials(user.name)}
           </AvatarFallback>
         </Avatar>
 
-        <span className="sk-engrave min-w-0 flex-1">
+        <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium text-on-sidebar">
             {user.name}
           </span>
@@ -63,7 +55,7 @@ export const UserMenu = ({ user, onSignOut }: UserMenuProps) => {
         side="top"
         align="start"
         aria-label="Conta"
-        className="sk-paper w-(--radix-dropdown-menu-trigger-width) shadow-sk-raised"
+        className="w-(--radix-dropdown-menu-trigger-width)"
       >
         <DropdownMenuLabel>
           <p className="truncate font-semibold">{user.name}</p>

@@ -18,6 +18,7 @@ export const DropdownMenuContent = ({
       sideOffset={sideOffset}
       className={cn(
         "z-(--z-dropdown) min-w-48 overflow-hidden rounded-lg border border-default bg-raised p-1 text-primary shadow-lg",
+        "origin-(--radix-dropdown-menu-content-transform-origin) data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out",
         className,
       )}
       {...props}

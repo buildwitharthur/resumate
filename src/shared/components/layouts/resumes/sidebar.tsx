@@ -7,11 +7,10 @@ type SidebarProps = {
   user: User;
 };
 
-/** Placa de grafite: os sulcos dividem logo, navegação e conta. */
 export const Sidebar = ({ user }: SidebarProps) => {
   return (
-    <aside className="sk-graphite sticky top-0 hidden h-dvh w-sidebar shrink-0 flex-col shadow-sk-plate md:flex">
-      <div className="sk-groove-b flex h-header items-center px-6">
+    <aside className="sticky top-0 hidden h-dvh w-sidebar shrink-0 flex-col border-r border-sidebar bg-sidebar md:flex">
+      <div className="flex h-header items-center border-b border-sidebar px-6">
         <Link href="/resumes" aria-label="Resumate — ir para Currículos" className="rounded-sm">
           <Logo tone="dark" className="h-7" priority />
         </Link>
@@ -21,7 +20,7 @@ export const Sidebar = ({ user }: SidebarProps) => {
         <SidebarNav />
       </div>
 
-      <div className="sk-groove-t p-3">
+      <div className="border-t border-sidebar p-3">
         <UserMenu user={user} />
       </div>
     </aside>
