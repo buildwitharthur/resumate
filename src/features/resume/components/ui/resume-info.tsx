@@ -1,5 +1,7 @@
 import { BasicInfoSection } from "./sections/basic-info-section";
+import { SummarySection } from "./sections/summary-section";
 import { Logo } from "@/shared/components/ui/logo";
+import { Separator } from "@/shared/components/ui/primitives/separator";
 
 export const ResumeInfo = () => {
   return (
@@ -8,8 +10,10 @@ export const ResumeInfo = () => {
         <Logo variant="wordmark" className="h-6" />
       </header>
 
-      <div className="flex-1 overflow-y-auto p-4">
+      <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-4">
         <BasicInfoSection />
+        <Separator />
+        <SummarySection />
       </div>
     </section>
   );

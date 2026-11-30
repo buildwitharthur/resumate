@@ -12,5 +12,6 @@ export const defaultResumeValues: ResumeData = {
       phone: "",
       location: "",
     },
+    summary: "",
   },
 };
