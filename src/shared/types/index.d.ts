@@ -17,13 +17,19 @@ type ResumeInfosData = {
   location: string;
 };
 
+type ResumeTemplate = "ats" | "classic" | "modern" | "minimal" | "sidebar" | "executive";
+
 type ResumeContentData = {
   image: ResumeImageData;
   infos: ResumeInfosData;
   summary: string;
 };
 
+type ResumeStructureData = {
+  template: ResumeTemplate;
+};
+
 type ResumeData = {
   content: ResumeContentData;
-  // structure: ResumeStructureData;
+  structure: ResumeStructureData;
 };

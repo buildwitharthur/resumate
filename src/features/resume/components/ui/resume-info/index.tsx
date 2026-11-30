@@ -1,5 +1,5 @@
-import { BasicInfoSection } from "./sections/basic-info-section";
-import { SummarySection } from "./sections/summary-section";
+import { BasicInfoSection } from "./basic-info-section";
+import { SummarySection } from "./summary-section";
 import { Logo } from "@/shared/components/ui/logo";
 import { Separator } from "@/shared/components/ui/primitives/separator";
 
