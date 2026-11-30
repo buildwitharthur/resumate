@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens do Resumate — fonte: docs/design-tokens.md
+ *
+ * Camadas:
+ *   1. Paleta base (--palette-*): só define os tokens semânticos. NÃO gera classes.
+ *   2. Tokens semânticos (@theme): é o que os componentes usam.
+ *        bg-surface, text-primary, border-default, shadow-md, rounded-lg...
+ *   3. Tokens do currículo (resume-*): só para os templates de currículo.
+ *
+ * A paleta padrão do Tailwind é removida (--color-*: initial) para que
+ * nenhum componente use cores fora do design system.
+ *
+ * Tema escuro: os tokens semânticos usam light-dark() e seguem o
+ * `color-scheme` do documento (preferência do sistema).
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Paleta base                                                      */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Primary — Verde-mate */
+  --palette-primary-50: #eef8f5;
+  --palette-primary-100: #d5eee7;
+  --palette-primary-200: #abdccf;
+  --palette-primary-300: #79c4b1;
+  --palette-primary-400: #4aa892;
+  --palette-primary-500: #2a8c76;
+  --palette-primary-600: #1f725f;
+  --palette-primary-700: #1a5b4d;
+  --palette-primary-800: #164a3f;
+  --palette-primary-900: #123d35;
+  --palette-primary-950: #0a2420;
+
+  /* Accent — Coral */
+  --palette-accent-50: #fff4ee;
+  --palette-accent-100: #ffe4d5;
+  --palette-accent-200: #ffc6a8;
+  --palette-accent-300: #ffa275;
+  --palette-accent-400: #fb7f4a;
+  --palette-accent-500: #f0622b;
+  --palette-accent-600: #d24c1a;
+  --palette-accent-700: #ad3c16;
+  --palette-accent-800: #8a3217;
+  --palette-accent-900: #702b16;
+  --palette-accent-950: #3d1308;
+
+  /* Neutral — Cinza quente */
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-50: #faf9f7;
+  --palette-neutral-100: #f3f2ef;
+  --palette-neutral-200: #e6e4df;
+  --palette-neutral-300: #d3d0c9;
+  --palette-neutral-400: #a8a49b;
+  --palette-neutral-500: #75716a;
+  --palette-neutral-600: #5e5a52;
+  --palette-neutral-700: #46433d;
+  --palette-neutral-800: #2e2c28;
+  --palette-neutral-900: #1e1c1a;
+  --palette-neutral-950: #121110;
+
+  /* Movimento — durações (uso: duration-(--duration-fast)) */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+
+  /* Camadas — z-index (uso: z-(--z-modal)) */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-overlay: 1300;
+  --z-modal: 1400;
+  --z-toast: 1500;
+  --z-tooltip: 1600;
+
+  /* Anel de foco */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  color-scheme: light dark;
+}
+
+/* Movimento reduzido: todas as durações viram 0, exceto mudanças de cor (instant). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Tokens semânticos (interface)                                    */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Remove os padrões do Tailwind: só os tokens do Resumate existem. */
+  --color-*: initial;
+  --text-*: initial;
+  --font-weight-*: initial;
+  --tracking-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --ease-*: initial;
+
+  /* Fundos → bg-default, bg-surface, bg-brand... */
+  --background-color-default: light-dark(var(--palette-neutral-50), var(--palette-neutral-950));
+  --background-color-surface: light-dark(var(--palette-neutral-0), var(--palette-neutral-900));
+  --background-color-raised: light-dark(var(--palette-neutral-0), var(--palette-neutral-800));
+  --background-color-subtle: light-dark(var(--palette-neutral-100), var(--palette-neutral-800));
+  --background-color-canvas: light-dark(var(--palette-neutral-200), var(--palette-neutral-950));
+  --background-color-brand: light-dark(var(--palette-primary-600), var(--palette-primary-400));
+  --background-color-brand-hover: light-dark(var(--palette-primary-700), var(--palette-primary-300));
+  --background-color-brand-subtle: light-dark(var(--palette-primary-50), var(--palette-primary-950));
+  --background-color-accent: light-dark(var(--palette-accent-500), var(--palette-accent-400));
+  --background-color-overlay: light-dark(
+    color-mix(in srgb, var(--palette-neutral-950) 50%, transparent),
+    color-mix(in srgb, var(--palette-neutral-950) 70%, transparent)
+  );
+
+  /* Textos → text-primary, text-secondary, text-brand... */
+  --text-color-primary: light-dark(var(--palette-neutral-900), var(--palette-neutral-50));
+  --text-color-secondary: light-dark(var(--palette-neutral-600), var(--palette-neutral-300));
+  --text-color-muted: light-dark(var(--palette-neutral-500), var(--palette-neutral-400));
+  --text-color-on-brand: light-dark(var(--palette-neutral-0), var(--palette-neutral-950));
+  --text-color-brand: light-dark(var(--palette-primary-700), var(--palette-primary-300));
+
+  /* Bordas → border-default, border-strong, border-brand */
+  --border-color-default: light-dark(var(--palette-neutral-200), var(--palette-neutral-700));
+  --border-color-strong: light-dark(var(--palette-neutral-300), var(--palette-neutral-600));
+  --border-color-brand: light-dark(var(--palette-primary-600), var(--palette-primary-400));
+
+  /* Cores genéricas (qualquer propriedade) → ring-focus, outline-focus, fill-brand... */
+  --color-focus: light-dark(var(--palette-primary-500), var(--palette-primary-400));
+  --color-brand: light-dark(var(--palette-primary-600), var(--palette-primary-400));
+  --color-accent: light-dark(var(--palette-accent-500), var(--palette-accent-400));
+
+  /* Feedback → bg-success-50, text-success-600, text-danger-700... */
+  --color-success-50: #ecfdf3;
+  --color-success-600: #15803d;
+  --color-success-700: #166534;
+  --color-warning-50: #fffaeb;
+  --color-warning-600: #b45309;
+  --color-warning-700: #92400e;
+  --color-danger-50: #fef2f2;
+  --color-danger-600: #c0262d;
+  --color-danger-700: #991b1b;
+  --color-info-50: #eff6ff;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+
+  /* Tipografia — tamanhos (xs → 6xl) */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.75rem;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.5rem;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 4.25rem;
+
+  /* Tipografia — pesos */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Tipografia — espaçamento entre letras */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+
+  /* Espaçamento: base de 4 px → p-1 = 4 px, p-4 = 16 px, p-0.5 = 2 px */
+  --spacing: 0.25rem;
+
+  /* Cantos (rounded-none e rounded-full já existem no Tailwind) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  /* Sombras — no tema escuro a opacidade dobra */
+  --shadow-xs: 0 1px 2px light-dark(rgb(18 17 16 / 0.06), rgb(18 17 16 / 0.12));
+  --shadow-sm:
+    0 1px 3px light-dark(rgb(18 17 16 / 0.08), rgb(18 17 16 / 0.16)),
+    0 1px 2px light-dark(rgb(18 17 16 / 0.04), rgb(18 17 16 / 0.08));
+  --shadow-md: 0 4px 12px light-dark(rgb(18 17 16 / 0.08), rgb(18 17 16 / 0.16));
+  --shadow-lg: 0 12px 24px light-dark(rgb(18 17 16 / 0.1), rgb(18 17 16 / 0.2));
+  --shadow-xl: 0 24px 48px light-dark(rgb(18 17 16 / 0.14), rgb(18 17 16 / 0.28));
+  --shadow-paper:
+    0 2px 4px light-dark(rgb(18 17 16 / 0.06), rgb(18 17 16 / 0.12)),
+    0 8px 24px light-dark(rgb(18 17 16 / 0.1), rgb(18 17 16 / 0.2));
+
+  /* Movimento — curvas → ease-standard, ease-enter, ease-exit */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-standard);
+
+  /* Breakpoints */
+  --breakpoint-sm: 40rem; /* 640 px */
+  --breakpoint-md: 48rem; /* 768 px */
+  --breakpoint-lg: 64rem; /* 1024 px */
+  --breakpoint-xl: 80rem; /* 1280 px */
+  --breakpoint-2xl: 96rem; /* 1536 px */
+
+  /* Tamanhos de componentes → h-control-md, size-icon-sm, h-header, w-editor-form, max-w-page */
+  --spacing-control-sm: 32px;
+  --spacing-control-md: 40px;
+  --spacing-control-lg: 48px;
+  --spacing-icon-sm: 16px;
+  --spacing-icon-md: 20px;
+  --spacing-icon-lg: 24px;
+  --spacing-header: 64px;
+  --spacing-editor-form: 480px;
+  --spacing-touch: 44px;
+  --container-page: 1280px;
+}
+
+/* Famílias: as variáveis --font-* vêm do next/font (src/app/layout.tsx). */
+@theme inline {
+  --font-*: initial;
+  --font-display: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Tokens do currículo (somente templates)                          */
+/* ------------------------------------------------------------------ */
+
+/* static: sempre emitidos, pois a cor de destaque é escolhida em tempo de execução. */
+@theme static {
+  /* Página A4 → w-resume-page-width, h-resume-page-height, p-resume-margin-default */
+  --spacing-resume-page-width: 210mm;
+  --spacing-resume-page-height: 297mm;
+  --spacing-resume-margin-compact: 12mm;
+  --spacing-resume-margin-default: 16mm;
+  --spacing-resume-margin-relaxed: 20mm;
+
+  /* Espaçamento interno → gap-resume-section, mt-resume-item, space-y-resume-bullet */
+  --spacing-resume-section: 7mm;
+  --spacing-resume-item: 4mm;
+  --spacing-resume-bullet: 1.5mm;
+
+  /* Cores fixas → bg-resume-page, text-resume-primary, border-resume-divider */
+  --color-resume-page: #ffffff;
+  --color-resume-primary: #1e1c1a;
+  --color-resume-secondary: #5e5a52;
+  --color-resume-divider: #e6e4df;
+
+  /* Cores de destaque disponíveis ao usuário (contraste ≥ 4,5:1 sobre branco) */
+  --color-resume-accent-graphite: #2e2c28;
+  --color-resume-accent-mate: #1f725f;
+  --color-resume-accent-navy: #1e3a5f;
+  --color-resume-accent-petrol: #155e75;
+  --color-resume-accent-plum: #5b3a8c;
+  --color-resume-accent-wine: #7a1f3d;
+  --color-resume-accent-terracotta: #ad3c16;
+  --color-resume-accent-mustard: #7a5c0e;
+
+  /* Escala tipográfica → text-resume-name, text-resume-body... */
+  --text-resume-name: 26pt;
+  --text-resume-name--line-height: 1.4;
+  --text-resume-headline: 13pt;
+  --text-resume-headline--line-height: 1.4;
+  --text-resume-section: 12pt;
+  --text-resume-section--line-height: 1.4;
+  --text-resume-item-title: 10.5pt;
+  --text-resume-item-title--line-height: 1.4;
+  --text-resume-body: 10pt;
+  --text-resume-body--line-height: 1.4;
+  --text-resume-meta: 9pt;
+  --text-resume-meta--line-height: 1.4;
+  --leading-resume: 1.4;
+}
+
+/*
+ * Cor de destaque escolhida pelo usuário: o template define --resume-accent
+ * (ex.: style={{ "--resume-accent": "var(--color-resume-accent-navy)" }})
+ * e usa text-resume-accent. Padrão: Verde-mate.
+ */
+@theme inline {
+  --color-resume-accent: var(--resume-accent, var(--color-resume-accent-mate));
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  body {
+    @apply bg-default text-md text-primary font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-primary;
+  }
+
+  a {
+    @apply text-brand;
+  }
+
+  ::selection {
+    @apply bg-brand-subtle text-primary;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
