@@ -9,10 +9,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/primitives/select";
+import { cn } from "@/shared/lib/cn";
 
 type SelectFieldProps = ComponentProps<typeof Select> & {
   name: string;
   label: string;
+  containerClassName?: string;
   placeholder?: string;
 };
 
@@ -20,6 +22,7 @@ type SelectFieldProps = ComponentProps<typeof Select> & {
 export const SelectField = ({
   name,
   label,
+  containerClassName,
   placeholder,
   disabled,
   children,
@@ -32,7 +35,7 @@ export const SelectField = ({
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <div className="flex flex-col gap-1.5">
+        <div className={cn("flex flex-col gap-1.5", containerClassName)}>
           <Label htmlFor={name}>{label}</Label>
           <Select
             {...props}

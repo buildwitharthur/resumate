@@ -4,13 +4,21 @@ import type { ComponentProps } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { Label } from "@/shared/components/ui/primitives/label";
 import { Switch } from "@/shared/components/ui/primitives/switch";
+import { cn } from "@/shared/lib/cn";
 
 type SwitchFieldProps = ComponentProps<typeof Switch> & {
   name: string;
   label: string;
+  containerClassName?: string;
 };
 
-export const SwitchField = ({ name, label, disabled, ...props }: SwitchFieldProps) => {
+export const SwitchField = ({
+  name,
+  label,
+  containerClassName,
+  disabled,
+  ...props
+}: SwitchFieldProps) => {
   const { control, formState } = useFormContext();
 
   return (
@@ -18,7 +26,7 @@ export const SwitchField = ({ name, label, disabled, ...props }: SwitchFieldProp
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <div className="flex flex-col gap-1.5">
+        <div className={cn("flex flex-col gap-1.5", containerClassName)}>
           <div className="flex items-center gap-2.5">
             <Switch
               {...props}

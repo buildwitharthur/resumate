@@ -4,15 +4,18 @@ import type { ComponentProps } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { Checkbox } from "@/shared/components/ui/primitives/checkbox";
 import { Label } from "@/shared/components/ui/primitives/label";
+import { cn } from "@/shared/lib/cn";
 
 type CheckboxFieldProps = ComponentProps<typeof Checkbox> & {
   name: string;
   label: string;
+  containerClassName?: string;
 };
 
 export const CheckboxField = ({
   name,
   label,
+  containerClassName,
   disabled,
   ...props
 }: CheckboxFieldProps) => {
@@ -23,7 +26,7 @@ export const CheckboxField = ({
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <div className="flex flex-col gap-1.5">
+        <div className={cn("flex flex-col gap-1.5", containerClassName)}>
           <div className="flex items-center gap-2.5">
             <Checkbox
               {...props}

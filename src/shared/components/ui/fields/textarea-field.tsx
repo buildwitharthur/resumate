@@ -4,13 +4,21 @@ import type { ComponentProps } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { Label } from "@/shared/components/ui/primitives/label";
 import { Textarea } from "@/shared/components/ui/primitives/textarea";
+import { cn } from "@/shared/lib/cn";
 
 type TextareaFieldProps = ComponentProps<typeof Textarea> & {
   name: string;
   label: string;
+  containerClassName?: string;
 };
 
-export const TextareaField = ({ name, label, disabled, ...props }: TextareaFieldProps) => {
+export const TextareaField = ({
+  name,
+  label,
+  containerClassName,
+  disabled,
+  ...props
+}: TextareaFieldProps) => {
   const { control, formState } = useFormContext();
 
   return (
@@ -18,7 +26,7 @@ export const TextareaField = ({ name, label, disabled, ...props }: TextareaField
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <div className="flex flex-col gap-1.5">
+        <div className={cn("flex flex-col gap-1.5", containerClassName)}>
           <Label htmlFor={name}>{label}</Label>
           <Textarea
             {...props}
