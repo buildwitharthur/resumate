@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
+import type { ComponentProps } from "react";
 import type { ResumeAccent } from "@/shared/constants/resume-accents";
 import { cn } from "@/shared/lib/cn";
 import { ResumeThumbnail } from "./resume-thumbnail";
@@ -14,7 +15,7 @@ type ResumeCardProps = {
   /** Com href o card é um link; sem href, um botão que chama onClick. */
   href?: string;
   onClick?: () => void;
-};
+} & Omit<ComponentProps<"button">, "title" | "onClick">;
 
 /** Folha A4 em miniatura + título e descrição embaixo. */
 export const ResumeCard = ({
@@ -24,6 +25,7 @@ export const ResumeCard = ({
   accent = "mate",
   href,
   onClick,
+  ...props
 }: ResumeCardProps) => {
   const content = (
     <>
@@ -63,7 +65,12 @@ export const ResumeCard = ({
   }
 
   return (
-    <button type="button" onClick={onClick} className={cn(className, "cursor-pointer")}>
+    <button
+      type="button"
+      {...props}
+      onClick={onClick}
+      className={cn(className, "cursor-pointer")}
+    >
       {content}
     </button>
   );
