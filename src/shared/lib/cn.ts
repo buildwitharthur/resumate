@@ -45,6 +45,6 @@ const twMerge = extendTailwindMerge({
 });
 
 /** Junta classes condicionalmente (clsx) e resolve conflitos do Tailwind (tailwind-merge). */
-export function cn(...inputs: ClassValue[]) {
+export const cn = (...inputs: ClassValue[]) => {
   return twMerge(clsx(inputs));
-}
+};
