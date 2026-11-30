@@ -123,17 +123,26 @@
     color-mix(in srgb, var(--palette-neutral-950) 70%, transparent)
   );
 
+  /* Sidebar (grafite nos dois temas) → bg-sidebar, bg-sidebar-hover, bg-sidebar-active */
+  --background-color-sidebar: var(--palette-neutral-900);
+  --background-color-sidebar-hover: color-mix(in srgb, var(--palette-neutral-50) 6%, transparent);
+  --background-color-sidebar-active: var(--palette-primary-600);
+
   /* Textos → text-primary, text-secondary, text-brand... */
   --text-color-primary: light-dark(var(--palette-neutral-900), var(--palette-neutral-50));
   --text-color-secondary: light-dark(var(--palette-neutral-600), var(--palette-neutral-300));
   --text-color-muted: light-dark(var(--palette-neutral-500), var(--palette-neutral-400));
   --text-color-on-brand: light-dark(var(--palette-neutral-0), var(--palette-neutral-950));
   --text-color-brand: light-dark(var(--palette-primary-700), var(--palette-primary-300));
+  --text-color-on-sidebar: var(--palette-neutral-50);
+  --text-color-on-sidebar-muted: var(--palette-neutral-400);
+  --text-color-on-sidebar-brand: var(--palette-primary-300);
 
   /* Bordas → border-default, border-strong, border-brand */
   --border-color-default: light-dark(var(--palette-neutral-200), var(--palette-neutral-700));
   --border-color-strong: light-dark(var(--palette-neutral-300), var(--palette-neutral-600));
   --border-color-brand: light-dark(var(--palette-primary-600), var(--palette-primary-400));
+  --border-color-sidebar: color-mix(in srgb, var(--palette-neutral-50) 8%, transparent);
 
   /* Cores genéricas (qualquer propriedade) → ring-focus, outline-focus, fill-brand... */
   --color-focus: light-dark(var(--palette-primary-500), var(--palette-primary-400));
@@ -231,6 +240,7 @@
   --spacing-icon-md: 20px;
   --spacing-icon-lg: 24px;
   --spacing-header: 64px;
+  --spacing-sidebar: 288px;
   --spacing-editor-form: 480px;
   --spacing-touch: 44px;
   --container-page: 1280px;
@@ -301,6 +311,179 @@
  */
 @theme inline {
   --color-resume-accent: var(--resume-accent, var(--color-resume-accent-mate));
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Materiais da área logada (skeuomorfismo)                         */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Metáfora: a sidebar é uma placa de grafite anodizado, o header é uma
+ * faixa de papel e a área principal é a mesa onde os currículos ficam.
+ *
+ * Regras:
+ *   - A luz vem sempre de cima: borda superior clara, inferior escura.
+ *   - Sombras em grafite quente (rgb 10 9 8 / 18 17 16), nunca preto puro.
+ *   - Um material por componente. Efeito "pressionado" só em estado
+ *     interativo (item ativo, menu aberto).
+ *
+ * Cores e gradientes → classes sk-* (abaixo).
+ * Profundidade → shadow-sk-* (tokens de sombra, resolvidos pelo cn()).
+ */
+
+:root {
+  --sk-graphite-top: #2c2a27;
+  --sk-graphite-bottom: #1a1917;
+  --sk-graphite-well: #131211;
+  --sk-key-top: #35322e;
+  --sk-key-top-hover: #3d3a35;
+  --sk-key-bottom: #252321;
+  --sk-paper-top: light-dark(var(--palette-neutral-0), #252320);
+  --sk-paper-bottom: light-dark(var(--palette-neutral-50), var(--palette-neutral-900));
+  --sk-grain: light-dark(rgb(18 17 16 / 0.035), rgb(250 249 247 / 0.025));
+}
+
+@theme {
+  /* Placa da sidebar: aresta direita chanfrada + sombra sobre a mesa. */
+  --shadow-sk-plate:
+    inset -1px 0 0 rgb(250 249 247 / 0.06),
+    1px 0 0 rgb(10 9 8 / 0.55),
+    10px 0 24px -14px rgb(18 17 16 / 0.45);
+  /* Faixa de papel do header: fio de luz em cima, sombra curta embaixo. */
+  --shadow-sk-band:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(250 249 247 / 0.05)),
+    0 1px 0 light-dark(rgb(18 17 16 / 0.05), rgb(10 9 8 / 0.6)),
+    0 8px 16px -12px light-dark(rgb(18 17 16 / 0.2), rgb(10 9 8 / 0.7));
+  /* Poço escavado na placa (item de navegação ativo). */
+  --shadow-sk-well:
+    inset 0 2px 4px rgb(10 9 8 / 0.7),
+    inset 0 0 0 1px rgb(10 9 8 / 0.4),
+    0 1px 0 rgb(250 249 247 / 0.06);
+  /* Leve relevo no hover dos itens inativos. */
+  --shadow-sk-ridge: inset 0 1px 0 rgb(250 249 247 / 0.05);
+  /* Tecla de grafite (menu do usuário). */
+  --shadow-sk-key:
+    inset 0 1px 0 rgb(250 249 247 / 0.07),
+    0 1px 0 rgb(10 9 8 / 0.6),
+    0 6px 12px -4px rgb(10 9 8 / 0.6);
+  --shadow-sk-key-pressed:
+    inset 0 2px 5px rgb(10 9 8 / 0.65),
+    0 1px 0 rgb(250 249 247 / 0.05);
+  /* Luz de status: encaixe apagado / aceso em verde-mate. */
+  --shadow-sk-lamp-off:
+    inset 0 1px 1px rgb(10 9 8 / 0.8),
+    0 1px 0 rgb(250 249 247 / 0.07);
+  --shadow-sk-lamp-on:
+    0 0 0 1px rgb(10 36 32 / 0.6),
+    0 0 6px rgb(74 168 146 / 0.85),
+    0 0 14px rgb(42 140 118 / 0.45);
+  /* Moeda esmaltada (avatar): brilho em cima, curvatura embaixo. */
+  --shadow-sk-coin:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -2px 3px rgb(10 36 32 / 0.45);
+  --shadow-sk-socket:
+    0 0 0 1px rgb(10 9 8 / 0.55),
+    0 2px 4px rgb(10 9 8 / 0.45);
+  /* Papel elevado (menus flutuantes). */
+  --shadow-sk-raised:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(250 249 247 / 0.06)),
+    0 1px 2px light-dark(rgb(18 17 16 / 0.08), rgb(10 9 8 / 0.4)),
+    0 14px 28px -8px light-dark(rgb(18 17 16 / 0.2), rgb(10 9 8 / 0.6));
+}
+
+/* Grafite anodizado com micro granulado (sentido, não notado). */
+@utility sk-graphite {
+  background-color: var(--sk-graphite-bottom);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(250 249 247 / 0.035) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 65%, rgb(10 9 8 / 0.3) 0 1px, transparent 1.5px),
+    linear-gradient(180deg, var(--sk-graphite-top), var(--sk-graphite-bottom));
+  background-size:
+    18px 18px,
+    22px 22px,
+    auto;
+}
+
+/* Sulcos na placa: linha escura + fio de luz (substituem border-sidebar). */
+@utility sk-groove-b {
+  border-bottom: 1px solid rgb(10 9 8 / 0.65);
+  box-shadow: 0 1px 0 rgb(250 249 247 / 0.05);
+}
+
+@utility sk-groove-t {
+  border-top: 1px solid rgb(10 9 8 / 0.65);
+  box-shadow: inset 0 1px 0 rgb(250 249 247 / 0.05);
+}
+
+/* Fundo do poço escavado. Use com shadow-sk-well. */
+@utility sk-well {
+  background-image: linear-gradient(
+    180deg,
+    var(--sk-graphite-well),
+    color-mix(in srgb, var(--sk-graphite-well) 60%, var(--sk-graphite-top))
+  );
+}
+
+/* Texto e ícones gravados no grafite. */
+@utility sk-engrave {
+  text-shadow: 0 -1px 0 rgb(10 9 8 / 0.8);
+
+  & svg {
+    filter: drop-shadow(0 -1px 0 rgb(10 9 8 / 0.8));
+  }
+}
+
+/* Tecla de grafite com aresta reflexiva de 1px. Use com shadow-sk-key. */
+@utility sk-key {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, var(--sk-key-top), var(--sk-key-bottom)) padding-box,
+    linear-gradient(180deg, rgb(250 249 247 / 0.16), rgb(250 249 247 / 0.03) 45%, rgb(10 9 8 / 0.7))
+      border-box;
+}
+
+/* Tecla afundada: a profundidade se inverte. Use com shadow-sk-key-pressed. */
+@utility sk-key-pressed {
+  background:
+    linear-gradient(180deg, var(--sk-graphite-well), var(--sk-key-bottom)) padding-box,
+    linear-gradient(180deg, rgb(10 9 8 / 0.8), rgb(250 249 247 / 0.08)) border-box;
+}
+
+/* Luz de status acesa. Use com shadow-sk-lamp-on. */
+@utility sk-lamp-on {
+  background-image: radial-gradient(
+    circle at 35% 30%,
+    var(--palette-primary-100),
+    var(--palette-primary-300) 40%,
+    var(--palette-primary-500)
+  );
+}
+
+/* Esmalte verde-mate (avatar). Use com shadow-sk-coin e texto claro. */
+@utility sk-enamel {
+  background-image: radial-gradient(
+    circle at 30% 20%,
+    var(--palette-primary-400),
+    var(--palette-primary-600) 55%,
+    var(--palette-primary-800)
+  );
+  text-shadow: 0 -1px 0 rgb(10 36 32 / 0.5);
+}
+
+/* Faixa de papel: branco em cima, levemente mais quente embaixo. */
+@utility sk-paper {
+  background-color: var(--sk-paper-bottom);
+  background-image: linear-gradient(180deg, var(--sk-paper-top), var(--sk-paper-bottom));
+}
+
+/* Mesa: granulado de papel sobre o fundo padrão. */
+@utility sk-desk {
+  background-image:
+    radial-gradient(circle at 20% 30%, var(--sk-grain) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 65%, var(--sk-grain) 0 1px, transparent 1.5px);
+  background-size:
+    18px 18px,
+    22px 22px;
 }
 
 /* ------------------------------------------------------------------ */

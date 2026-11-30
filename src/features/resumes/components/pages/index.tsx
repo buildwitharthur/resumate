@@ -1,3 +1,10 @@
+import { ResumesList } from "@/features/resumes/components/ui/resumes-list";
+
 export const ResumesPage = () => {
-  return <div>ResumesPage</div>;
+  return (
+    <main>
+      <h1>Curriculos</h1>
+      <ResumesList />
+    </main>
+  );
 };
