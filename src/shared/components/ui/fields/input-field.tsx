@@ -10,6 +10,8 @@ type InputFieldProps = ComponentProps<typeof Input> & {
   name: string;
   label: string;
   containerClassName?: string;
+  /** Transforma o texto digitado antes de salvar no formulário (ex.: máscara "MM/AAAA"). */
+  format?: (value: string) => string;
 };
 
 export const InputField = ({
@@ -17,6 +19,7 @@ export const InputField = ({
   label,
   containerClassName,
   disabled,
+  format,
   ...props
 }: InputFieldProps) => {
   const { control, formState } = useFormContext();
@@ -31,6 +34,9 @@ export const InputField = ({
           <Input
             {...props}
             {...field}
+            onChange={(event) =>
+              field.onChange(format ? format(event.target.value) : event.target.value)
+            }
             id={name}
             disabled={disabled || formState.isSubmitting}
             aria-invalid={fieldState.invalid}

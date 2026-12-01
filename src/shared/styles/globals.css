@@ -290,6 +290,30 @@
   /* Blocos do formulário entram em cascata (atraso via --stagger). */
   --animate-rise-in: rise-in var(--duration-slow) var(--ease-enter) var(--stagger, 0ms) both;
 
+  /* Accordion: anima a altura medida pelo Radix (--radix-accordion-content-height). */
+  --animate-accordion-down: accordion-down var(--duration-normal) var(--ease-standard);
+  --animate-accordion-up: accordion-up var(--duration-fast) var(--ease-exit);
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+      opacity: 0;
+    }
+  }
+
   @keyframes sheet-in {
     from {
       opacity: 0;
@@ -576,6 +600,85 @@
   box-shadow:
     0 1px 2px light-dark(rgb(46 44 40 / 0.14), rgb(0 0 0 / 0.5)),
     inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.06));
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Rolagem                                                          */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Área rolável: barra fina na cor da borda, espaço da barra sempre reservado
+ * (abrir um card não empurra o layout) e rolagem suave fora do movimento reduzido.
+ * Combine com scroll-py-* para a folga do scrollIntoView.
+ */
+@utility scroll-area {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color-strong) transparent;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Sombras nas bordas de uma scroll-area: só aparecem quando há conteúdo
+ * escondido daquele lado. Coloque como primeiro (top) e último (bottom) filho.
+ * Usa scroll-timeline; sem suporte, ficam ocultas.
+ */
+@utility scroll-edge-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 12px;
+  margin-bottom: -12px;
+  pointer-events: none;
+  background: linear-gradient(light-dark(rgb(46 44 40 / 0.1), rgb(0 0 0 / 0.4)), transparent);
+  opacity: 0;
+
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-edge-show linear both;
+    animation-timeline: scroll();
+    animation-range: 0 40px;
+  }
+}
+
+@utility scroll-edge-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  height: 12px;
+  margin-top: -12px;
+  pointer-events: none;
+  background: linear-gradient(to top, light-dark(rgb(46 44 40 / 0.1), rgb(0 0 0 / 0.4)), transparent);
+  opacity: 0;
+
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-edge-hide linear both;
+    animation-timeline: scroll();
+    /* Últimos 10% da rolagem. Não use calc() aqui: quebra o CSS no `next dev`. */
+    animation-range: 90% 100%;
+  }
+}
+
+@keyframes scroll-edge-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-edge-hide {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 /* ------------------------------------------------------------------ */
