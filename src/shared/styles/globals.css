@@ -113,7 +113,8 @@
   --background-color-surface: light-dark(var(--palette-neutral-0), var(--palette-neutral-900));
   --background-color-raised: light-dark(var(--palette-neutral-0), var(--palette-neutral-800));
   --background-color-subtle: light-dark(var(--palette-neutral-100), var(--palette-neutral-800));
-  --background-color-canvas: light-dark(var(--palette-neutral-200), var(--palette-neutral-950));
+  /* Mesa onde a folha do currículo fica apoiada (use com sk-desk). */
+  --background-color-canvas: light-dark(#e9e7e2, #161513);
   --background-color-brand: light-dark(var(--palette-primary-600), var(--palette-primary-400));
   --background-color-brand-hover: light-dark(var(--palette-primary-700), var(--palette-primary-300));
   --background-color-brand-subtle: light-dark(var(--palette-primary-50), var(--palette-primary-950));
@@ -127,6 +128,10 @@
   --background-color-sidebar: var(--palette-neutral-900);
   --background-color-sidebar-hover: color-mix(in srgb, var(--palette-neutral-50) 6%, transparent);
   --background-color-sidebar-active: var(--palette-primary-600);
+
+  /* Campos de texto: levemente afundados em repouso, clareiam ao focar → bg-field, focus:bg-field-focus */
+  --background-color-field: light-dark(var(--palette-neutral-50), var(--palette-neutral-950));
+  --background-color-field-focus: light-dark(var(--palette-neutral-0), var(--palette-neutral-900));
 
   /* Controles → bg-control (trilho do switch desligado), bg-well (fundo das abas) */
   --background-color-control: light-dark(var(--palette-neutral-300), var(--palette-neutral-600));
@@ -147,6 +152,9 @@
   --border-color-strong: light-dark(var(--palette-neutral-300), var(--palette-neutral-600));
   --border-color-brand: light-dark(var(--palette-primary-600), var(--palette-primary-400));
   --border-color-sidebar: color-mix(in srgb, var(--palette-neutral-50) 8%, transparent);
+  /* Borda dos campos → border-field, hover:border-field-hover */
+  --border-color-field: light-dark(var(--palette-neutral-300), var(--palette-neutral-700));
+  --border-color-field-hover: light-dark(var(--palette-neutral-400), var(--palette-neutral-500));
 
   /* Cores genéricas (qualquer propriedade) → ring-focus, outline-focus, fill-brand... */
   --color-focus: light-dark(var(--palette-primary-500), var(--palette-primary-400));
@@ -218,9 +226,19 @@
   --shadow-md: 0 4px 12px light-dark(rgb(18 17 16 / 0.08), rgb(18 17 16 / 0.16));
   --shadow-lg: 0 12px 24px light-dark(rgb(18 17 16 / 0.1), rgb(18 17 16 / 0.2));
   --shadow-xl: 0 24px 48px light-dark(rgb(18 17 16 / 0.14), rgb(18 17 16 / 0.28));
+  /* Folha apoiada na mesa: contato curto + sombra média + ambiente longa. */
   --shadow-paper:
-    0 2px 4px light-dark(rgb(18 17 16 / 0.06), rgb(18 17 16 / 0.12)),
-    0 8px 24px light-dark(rgb(18 17 16 / 0.1), rgb(18 17 16 / 0.2));
+    0 0 0 1px light-dark(rgb(18 17 16 / 0.04), rgb(0 0 0 / 0.4)),
+    0 1px 1px light-dark(rgb(18 17 16 / 0.08), rgb(0 0 0 / 0.3)),
+    0 6px 12px -4px light-dark(rgb(46 44 40 / 0.12), rgb(0 0 0 / 0.35)),
+    0 28px 56px -12px light-dark(rgb(46 44 40 / 0.22), rgb(0 0 0 / 0.55));
+  /* Campo em repouso: sombra interna curta em cima (afundado) e fio de luz embaixo. */
+  --shadow-field:
+    inset 0 1px 2px light-dark(rgb(46 44 40 / 0.07), rgb(0 0 0 / 0.4)),
+    0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.03));
+  /* Foco: o campo "sobe" (sem sombra interna) e ganha um halo verde-mate. */
+  --shadow-field-focus: 0 0 0 3px light-dark(rgb(42 140 118 / 0.16), rgb(74 168 146 / 0.24));
+  --shadow-field-invalid: 0 0 0 3px light-dark(rgb(192 38 45 / 0.14), rgb(192 38 45 / 0.3));
 
   /* Movimento — curvas → ease-standard, ease-enter, ease-exit */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -244,6 +262,8 @@
   --spacing-icon-md: 20px;
   --spacing-icon-lg: 24px;
   --spacing-header: 64px;
+  /* Barras do editor: formulário e folha usam a mesma altura (bordas alinhadas). */
+  --spacing-toolbar: 56px;
   --spacing-sidebar: 288px;
   --spacing-editor-form: 480px;
   --spacing-touch: 44px;
@@ -264,6 +284,32 @@
   /* Menus, selects, popovers e tooltips. Combine com origin-(--radix-*-transform-origin). */
   --animate-popover-in: popover-in var(--duration-fast) var(--ease-enter);
   --animate-popover-out: popover-out var(--duration-fast) var(--ease-exit) forwards;
+  /* Editor: a folha pousa na mesa; o painel de controles sobe logo depois. */
+  --animate-sheet-in: sheet-in var(--duration-slower) var(--ease-enter) both;
+  --animate-pod-in: pod-in var(--duration-slow) var(--ease-enter) var(--duration-slow) both;
+  /* Blocos do formulário entram em cascata (atraso via --stagger). */
+  --animate-rise-in: rise-in var(--duration-slow) var(--ease-enter) var(--stagger, 0ms) both;
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+
+  @keyframes pod-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
 
   @keyframes popover-in {
     from {
@@ -429,6 +475,107 @@
 /* Esmalte verde-mate. Use com shadow-sk-coin. */
 @utility sk-enamel {
   background-image: linear-gradient(180deg, var(--palette-primary-500), var(--palette-primary-700));
+}
+
+/*
+ * Editor de currículo — um material só: plástico fosco quente.
+ *   - sk-desk: a mesa (micro pontilhado, sentido e não notado);
+ *   - sk-pod: carcaça elevada dos controles da folha;
+ *   - sk-key: tecla dentro do pod (afunda ao pressionar);
+ *   - sk-readout: visor escavado (porcentagem do zoom);
+ *   - sk-tile: plaquinha elevada para o ícone das seções do formulário.
+ */
+@utility sk-desk {
+  background-color: var(--background-color-canvas);
+  background-image: radial-gradient(
+    circle at center,
+    light-dark(rgb(46 44 40 / 0.11), rgb(250 249 247 / 0.05)) 0 1px,
+    transparent 1.5px
+  );
+  background-size: 18px 18px;
+}
+
+@utility sk-pod {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+        180deg,
+        light-dark(#fdfcfa, #35322d),
+        light-dark(#f3f1ec, #2a2824) 50%,
+        light-dark(#e7e4dd, #211f1c)
+      )
+      padding-box,
+    linear-gradient(
+        180deg,
+        light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.14)),
+        light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.03)) 45%,
+        light-dark(rgb(46 44 40 / 0.26), rgb(0 0 0 / 0.6))
+      )
+      border-box;
+  box-shadow:
+    0 14px 28px -10px light-dark(rgb(46 44 40 / 0.34), rgb(0 0 0 / 0.7)),
+    0 3px 8px light-dark(rgb(46 44 40 / 0.12), rgb(0 0 0 / 0.4)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.07)),
+    inset 0 -1px 0 light-dark(rgb(46 44 40 / 0.1), rgb(0 0 0 / 0.3));
+}
+
+@utility sk-key {
+  color: var(--text-color-secondary);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    translate var(--duration-instant) var(--ease-standard);
+
+  & svg {
+    filter: drop-shadow(0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(0 0 0 / 0.5)));
+  }
+
+  &:hover {
+    color: var(--text-color-primary);
+    background-color: light-dark(rgb(46 44 40 / 0.05), rgb(255 255 255 / 0.05));
+  }
+
+  &:active {
+    translate: 0 1px;
+    background-color: light-dark(rgb(46 44 40 / 0.08), rgb(0 0 0 / 0.2));
+    box-shadow: inset 0 2px 4px light-dark(rgb(46 44 40 / 0.2), rgb(0 0 0 / 0.5));
+  }
+}
+
+@utility sk-readout {
+  background-color: light-dark(#e4e1da, #141311);
+  box-shadow:
+    inset 0 1px 3px light-dark(rgb(46 44 40 / 0.2), rgb(0 0 0 / 0.6)),
+    0 1px 0 light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.05));
+  color: var(--text-color-secondary);
+  text-shadow: 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(0 0 0 / 0.6));
+}
+
+/* Ranhura entalhada: traço escuro com fio de luz ao lado. sk-groove-x (vertical), sk-groove-y (horizontal). */
+@utility sk-groove-x {
+  background-color: var(--border-color-strong);
+  box-shadow: 1px 0 0 light-dark(rgb(255 255 255 / 0.7), rgb(0 0 0 / 0.45));
+}
+
+@utility sk-groove-y {
+  background-color: var(--border-color-strong);
+  box-shadow: 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(0 0 0 / 0.45));
+}
+
+@utility sk-tile {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, light-dark(#ffffff, #35322d), light-dark(#efede8, #24221f)) padding-box,
+    linear-gradient(
+        180deg,
+        light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.12)),
+        light-dark(rgb(46 44 40 / 0.22), rgb(0 0 0 / 0.55))
+      )
+      border-box;
+  box-shadow:
+    0 1px 2px light-dark(rgb(46 44 40 / 0.14), rgb(0 0 0 / 0.5)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.06));
 }
 
 /* ------------------------------------------------------------------ */

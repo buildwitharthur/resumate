@@ -1,6 +1,5 @@
 /** Dados fictícios para o preview enquanto as seções do formulário não ficam prontas. */
 export const mockResumeContent: ResumeContentData = {
-  image: { url: "", visible: false },
   infos: {
     fullName: "Mariana Costa Almeida",
     headline: "Desenvolvedora Front-end Sênior",

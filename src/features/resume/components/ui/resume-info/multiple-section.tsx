@@ -4,6 +4,7 @@ import { SectionTitle } from "@/shared/components/ui/section-title";
 export type MultipleSectionConfig = {
   formKey: string;
   title: string;
+  description?: string;
   icon: LucideIcon;
   titleKey: string;
   descriptionKey: string;
@@ -15,8 +16,8 @@ type MultipleSectionProps = {
 
 export const MultipleSection = ({ config }: MultipleSectionProps) => {
   return (
-    <section className="flex flex-col gap-4">
-      <SectionTitle icon={config.icon} title={config.title} />
+    <section className="flex flex-col gap-5">
+      <SectionTitle icon={config.icon} title={config.title} description={config.description} />
     </section>
   );
 };

@@ -4,7 +4,6 @@ import { FormProvider, useForm } from "react-hook-form";
 import { defaultResumeValues } from "../../constants/default-resume-values";
 import { ResumeContent } from "../ui/resume-content";
 import { ResumeInfo } from "../ui/resume-info";
-import { ResumeStructure } from "../ui/resume-structure";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -13,20 +12,17 @@ import {
 
 export const ResumePage = () => {
   const methods = useForm<ResumeData>({ defaultValues: defaultResumeValues });
+
   return (
     <FormProvider {...methods}>
       <main className="h-dvh bg-surface">
         <ResizablePanelGroup orientation="horizontal">
-          <ResizablePanel defaultSize="22%" minSize="15%" maxSize="35%">
+          <ResizablePanel defaultSize="36%" minSize="26%" maxSize="50%">
             <ResumeInfo />
           </ResizablePanel>
           <ResizableHandle withHandle />
-          <ResizablePanel defaultSize="56%" minSize="30%">
+          <ResizablePanel defaultSize="64%" minSize="40%">
             <ResumeContent />
-          </ResizablePanel>
-          <ResizableHandle withHandle />
-          <ResizablePanel defaultSize="22%" minSize="15%" maxSize="35%">
-            <ResumeStructure />
           </ResizablePanel>
         </ResizablePanelGroup>
       </main>

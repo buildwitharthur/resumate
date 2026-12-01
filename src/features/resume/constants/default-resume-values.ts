@@ -1,9 +1,5 @@
 export const defaultResumeValues: ResumeData = {
   content: {
-    image: {
-      url: "",
-      visible: true,
-    },
     infos: {
       fullName: "",
       headline: "",
@@ -18,5 +14,4 @@ export const defaultResumeValues: ResumeData = {
     courses: [],
     skills: [],
   },
-  structure: { template: "ats" },
 };

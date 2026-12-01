@@ -5,7 +5,7 @@ type ResumeTemplateProps = {
 };
 
 /**
- * Template padrão (ATS): uma coluna, sem imagem, títulos centralizados.
+ * Template único do app (ATS): uma coluna, sem foto, títulos centralizados.
  * Compacto de propósito: margem de 12mm e espaçamentos curtos para caber
  * mais conteúdo por página sem perder a leitura dos parsers.
  */

@@ -4,8 +4,12 @@ import { SectionTitle } from "@/shared/components/ui/section-title";
 
 export const SummarySection = () => {
   return (
-    <section className="flex flex-col gap-4">
-      <SectionTitle icon={FileText} title="Sobre você" />
+    <section className="flex flex-col gap-5">
+      <SectionTitle
+        icon={FileText}
+        title="Sobre você"
+        description="Três a cinco linhas sobre sua experiência e o que você busca."
+      />
 
       <TextareaField
         name="content.summary"

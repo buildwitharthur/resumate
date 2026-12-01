@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const title = "Resumate — Seu currículo pronto em minutos";
 const description =
-  "Crie um currículo profissional em minutos: escolha um template, preencha seus dados e baixe o PDF pronto.";
+  "Crie um currículo profissional em minutos: preencha seus dados e baixe o PDF pronto.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),

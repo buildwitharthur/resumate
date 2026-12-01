@@ -7,7 +7,7 @@ export const Textarea = ({ className, ...props }: ComponentProps<"textarea">) =>
   <textarea
     className={cn(
       inputClassName,
-      "field-sizing-content min-h-24 resize-y py-2 leading-relaxed",
+      "field-sizing-content min-h-24 resize-y py-2.5 leading-relaxed",
       className,
     )}
     {...props}

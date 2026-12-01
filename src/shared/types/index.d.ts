@@ -3,11 +3,6 @@
  * (não um módulo), então os tipos ficam disponíveis em todo o projeto.
  */
 
-type ResumeImageData = {
-  url: string;
-  visible: boolean;
-};
-
 type ResumeInfosData = {
   fullName: string;
   headline: string;
@@ -55,10 +50,7 @@ type ResumeSkillData = {
   items: string;
 };
 
-type ResumeTemplate = "ats" | "classic" | "modern" | "minimal" | "sidebar" | "executive";
-
 type ResumeContentData = {
-  image: ResumeImageData;
   infos: ResumeInfosData;
   summary: string;
   experiences: ResumeExperienceData[];
@@ -67,11 +59,6 @@ type ResumeContentData = {
   skills: ResumeSkillData[];
 };
 
-type ResumeStructureData = {
-  template: ResumeTemplate;
-};
-
 type ResumeData = {
   content: ResumeContentData;
-  structure: ResumeStructureData;
 };
