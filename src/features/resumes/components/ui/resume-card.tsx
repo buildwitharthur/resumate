@@ -1,77 +1,95 @@
-import type { LucideIcon } from "lucide-react";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import type { ResumeAccent } from "@/shared/constants/resume-accents";
 import { cn } from "@/shared/lib/cn";
 import { ResumeThumbnail } from "./resume-thumbnail";
 
-type ResumeCardProps = {
+/** Proporção A4 e cantos de papel, compartilhados pela folha e pelo encaixe. */
+const sheetShape = "aspect-[210/297] w-full rounded-[3px]";
+
+type CaptionProps = {
   title: string;
   description: string;
-  /** Com ícone, o card vira uma folha em branco com o ícone no centro (ex.: criar currículo). */
-  icon?: LucideIcon;
-  /** Cor de destaque usada na miniatura. Padrão: Verde-mate. */
-  accent?: ResumeAccent;
-  /** Com href o card é um link; sem href, um botão que chama onClick. */
-  href?: string;
-  onClick?: () => void;
-} & Omit<ComponentProps<"button">, "title" | "onClick">;
+};
 
-/** Folha A4 em miniatura + título e descrição embaixo. */
-export const ResumeCard = ({
-  title,
-  description,
-  icon: Icon,
-  accent = "mate",
-  href,
-  onClick,
-  ...props
-}: ResumeCardProps) => {
-  const content = (
-    <>
+const Caption = ({ title, description }: CaptionProps) => (
+  <span className="flex min-w-0 flex-col gap-0.5 px-0.5">
+    <span className="truncate text-sm font-semibold text-primary">{title}</span>
+    <span className="truncate text-xs text-muted">{description}</span>
+  </span>
+);
+
+type ResumeCardProps = CaptionProps & {
+  href: string;
+  /** Semente da miniatura (ex.: id): cada currículo ganha sempre a mesma folha. */
+  seed: string;
+};
+
+/**
+ * Folha A4 apoiada na mesa. No hover ela sobe e uma segunda folha
+ * aparece por baixo, levemente girada — uma pilha de papel.
+ */
+export const ResumeCard = ({ href, seed, title, description }: ResumeCardProps) => (
+  <Link href={href} className="group flex w-full flex-col gap-3 rounded-md outline-offset-4">
+    <span className="relative block">
+      {/* Folha de baixo: só aparece no hover. */}
+      <span
+        aria-hidden
+        className={cn(
+          sheetShape,
+          "absolute inset-0 origin-bottom-left bg-(--palette-neutral-100) opacity-0 shadow-paper",
+          "transition-[opacity,rotate,translate] duration-(--duration-slow) ease-standard",
+          "group-hover:translate-x-[2%] group-hover:rotate-[3deg] group-hover:opacity-100",
+          "group-focus-visible:translate-x-[2%] group-focus-visible:rotate-[3deg] group-focus-visible:opacity-100",
+        )}
+      />
       <span
         className={cn(
-          "@container block aspect-[210/297] w-full overflow-hidden rounded-sm",
-          "transition-[translate,box-shadow,background-color,border-color] duration-(--duration-normal) ease-standard",
-          Icon
-            ? "flex items-center justify-center border border-dashed border-strong group-hover:border-brand group-hover:bg-brand-subtle"
-            : "bg-resume-page shadow-paper ring-1 ring-resume-divider group-hover:-translate-y-1 group-hover:shadow-lg group-active:translate-y-0",
+          sheetShape,
+          "@container relative block overflow-hidden bg-resume-page shadow-paper",
+          "transition-[translate,box-shadow] duration-(--duration-slow) ease-standard",
+          "group-hover:-translate-y-1.5 group-hover:shadow-paper-lift",
+          "group-focus-visible:-translate-y-1.5 group-focus-visible:shadow-paper-lift",
+          "group-active:translate-y-0 group-active:duration-(--duration-fast)",
         )}
       >
-        {Icon ? (
-          <span className="sk-enamel flex size-11 items-center justify-center rounded-full text-on-sidebar shadow-sk-coin">
-            <Icon aria-hidden className="size-icon-lg" strokeWidth={2} />
-          </span>
-        ) : (
-          <ResumeThumbnail accent={accent} />
-        )}
+        <ResumeThumbnail seed={seed} />
       </span>
+    </span>
 
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="truncate text-sm font-semibold text-primary">{title}</span>
-        <span className="truncate text-xs text-muted">{description}</span>
-      </span>
-    </>
-  );
+    <Caption title={title} description={description} />
+  </Link>
+);
 
-  const className = "group flex w-full flex-col gap-3 rounded-md text-left";
-
-  if (href) {
-    return (
-      <Link href={href} className={className}>
-        {content}
-      </Link>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      {...props}
-      onClick={onClick}
-      className={cn(className, "cursor-pointer")}
+/**
+ * Encaixe vazio na mesa, onde entra uma folha nova. O botão esmaltado
+ * cresce no hover e afunda ao pressionar. Repassa as props para servir
+ * de trigger com asChild (ex.: DialogTrigger).
+ */
+export const NewResumeCard = ({ className, ...props }: ComponentProps<"button">) => (
+  <button
+    type="button"
+    {...props}
+    className={cn("group flex w-full cursor-pointer flex-col gap-3 rounded-md text-left outline-offset-4", className)}
+  >
+    <span
+      className={cn(
+        sheetShape,
+        "sk-slot flex items-center justify-center transition-[background-color] duration-(--duration-normal)",
+        "group-hover:bg-brand-subtle",
+      )}
     >
-      {content}
-    </button>
-  );
-};
+      <span
+        className={cn(
+          "sk-enamel flex size-12 items-center justify-center rounded-full text-on-sidebar shadow-sk-coin",
+          "transition-[scale] duration-(--duration-normal) ease-standard",
+          "group-hover:scale-110 group-active:scale-95 group-active:duration-(--duration-instant)",
+        )}
+      >
+        <Plus aria-hidden className="size-icon-lg" strokeWidth={2.25} />
+      </span>
+    </span>
+
+    <Caption title="Criar currículo" description="Comece do zero" />
+  </button>
+);

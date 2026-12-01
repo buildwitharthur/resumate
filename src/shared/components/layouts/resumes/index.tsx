@@ -10,23 +10,21 @@ const mockUser: User = {
   email: "arthur@resumate.app",
 };
 
+/** Área logada: sidebar grafite + conteúdo sobre a mesa (sk-desk), como no editor. */
 export const ResumesLayout = ({ children }: PropsWithChildren) => {
   return (
     <div className="flex min-h-dvh flex-1">
       <Sidebar user={mockUser} />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-(--z-sticky) flex h-header shrink-0 items-center gap-3 border-b border-default bg-surface px-4 md:px-8">
-          {/* No mobile o sidebar some; o símbolo mantém o acesso à home da área logada. */}
-          <Link
-            href="/resumes"
-            aria-label="Resumate — ir para Currículos"
-            className="rounded-sm md:hidden"
-          >
+      <div className="sk-desk flex min-w-0 flex-1 flex-col">
+        {/* Só no mobile: o sidebar some e o símbolo mantém o acesso à home da área logada. */}
+        <header className="sticky top-0 z-(--z-sticky) flex h-header shrink-0 items-center border-b border-default bg-surface/90 px-4 backdrop-blur-sm md:hidden">
+          <Link href="/resumes" aria-label="Resumate — ir para Currículos" className="rounded-sm">
             <Logo variant="mark" className="h-8" />
           </Link>
         </header>
-        <main className="flex-1 px-4 py-6 md:px-8 md:py-8">{children}</main>
+
+        <main className="flex-1 px-5 py-8 md:px-10 md:py-12">{children}</main>
       </div>
     </div>
   );

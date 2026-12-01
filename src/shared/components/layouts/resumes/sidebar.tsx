@@ -9,14 +9,14 @@ type SidebarProps = {
 
 export const Sidebar = ({ user }: SidebarProps) => {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-sidebar shrink-0 flex-col border-r border-sidebar bg-sidebar md:flex">
-      <div className="flex h-header items-center border-b border-sidebar px-6">
+    <aside className="sk-sidebar sticky top-0 hidden h-dvh w-sidebar shrink-0 flex-col border-r border-sidebar md:flex">
+      <div className="flex h-header items-center px-5">
         <Link href="/resumes" aria-label="Resumate — ir para Currículos" className="rounded-sm">
-          <Logo tone="dark" className="h-7" priority />
+          <Logo tone="dark" className="h-6" priority />
         </Link>
       </div>
 
-      <div className="flex-1 overflow-y-auto py-4">
+      <div className="flex-1 overflow-y-auto pt-2 pb-4">
         <SidebarNav />
       </div>
 

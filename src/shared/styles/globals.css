@@ -232,6 +232,12 @@
     0 1px 1px light-dark(rgb(18 17 16 / 0.08), rgb(0 0 0 / 0.3)),
     0 6px 12px -4px light-dark(rgb(46 44 40 / 0.12), rgb(0 0 0 / 0.35)),
     0 28px 56px -12px light-dark(rgb(46 44 40 / 0.22), rgb(0 0 0 / 0.55));
+  /* Folha erguida da mesa (hover nas miniaturas): sombra mais longa e mais difusa. */
+  --shadow-paper-lift:
+    0 0 0 1px light-dark(rgb(18 17 16 / 0.04), rgb(0 0 0 / 0.4)),
+    0 2px 4px light-dark(rgb(18 17 16 / 0.06), rgb(0 0 0 / 0.3)),
+    0 14px 24px -8px light-dark(rgb(46 44 40 / 0.16), rgb(0 0 0 / 0.4)),
+    0 36px 64px -16px light-dark(rgb(46 44 40 / 0.26), rgb(0 0 0 / 0.6));
   /* Campo em repouso: sombra interna curta em cima (afundado) e fio de luz embaixo. */
   --shadow-field:
     inset 0 1px 2px light-dark(rgb(46 44 40 / 0.07), rgb(0 0 0 / 0.4)),
@@ -264,7 +270,7 @@
   --spacing-header: 64px;
   /* Barras do editor: formulário e folha usam a mesma altura (bordas alinhadas). */
   --spacing-toolbar: 56px;
-  --spacing-sidebar: 288px;
+  --spacing-sidebar: 256px;
   --spacing-editor-form: 480px;
   --spacing-touch: 44px;
   --container-page: 1280px;
@@ -600,6 +606,25 @@
   box-shadow:
     0 1px 2px light-dark(rgb(46 44 40 / 0.14), rgb(0 0 0 / 0.5)),
     inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.06));
+}
+
+/*
+ * Área logada:
+ *   - sk-slot: encaixe raso na mesa, onde entra uma folha nova (criar currículo);
+ *   - sk-sidebar: grafite com luz suave vindo de cima e fio de luz na borda direita.
+ */
+@utility sk-slot {
+  background-color: light-dark(rgb(46 44 40 / 0.035), rgb(0 0 0 / 0.22));
+  box-shadow:
+    inset 0 2px 6px light-dark(rgb(46 44 40 / 0.12), rgb(0 0 0 / 0.5)),
+    inset 0 0 0 1px light-dark(rgb(46 44 40 / 0.08), rgb(255 255 255 / 0.04)),
+    0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.04));
+}
+
+@utility sk-sidebar {
+  background-color: var(--background-color-sidebar);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 40%);
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.04);
 }
 
 /* ------------------------------------------------------------------ */
