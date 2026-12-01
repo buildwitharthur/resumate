@@ -13,6 +13,10 @@ export const defaultResumeValues: ResumeData = {
       location: "",
     },
     summary: "",
+    experiences: [],
+    educations: [],
+    courses: [],
+    skills: [],
   },
   structure: { template: "ats" },
 };

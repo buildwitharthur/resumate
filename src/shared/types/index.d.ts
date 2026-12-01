@@ -17,12 +17,54 @@ type ResumeInfosData = {
   location: string;
 };
 
+type ResumeExperienceData = {
+  id: string;
+  position: string;
+  company: string;
+  /** "MM/AAAA" */
+  startDate: string;
+  /** "MM/AAAA". Ignorado quando `current` é true. */
+  endDate: string;
+  current: boolean;
+  description: string;
+  highlights: string[];
+};
+
+type ResumeEducationData = {
+  id: string;
+  institution: string;
+  /** Graduação, pós-graduação, MBA, mestrado, doutorado... */
+  degree: string;
+  course: string;
+  /** Ano de conclusão, ou previsão quando `inProgress` é true. */
+  endYear: string;
+  inProgress: boolean;
+};
+
+type ResumeCourseData = {
+  id: string;
+  name: string;
+  institution: string;
+  year: string;
+};
+
+type ResumeSkillData = {
+  id: string;
+  /** Ex.: "Idiomas", "Tecnologias". */
+  category: string;
+  items: string;
+};
+
 type ResumeTemplate = "ats" | "classic" | "modern" | "minimal" | "sidebar" | "executive";
 
 type ResumeContentData = {
   image: ResumeImageData;
   infos: ResumeInfosData;
   summary: string;
+  experiences: ResumeExperienceData[];
+  educations: ResumeEducationData[];
+  courses: ResumeCourseData[];
+  skills: ResumeSkillData[];
 };
 
 type ResumeStructureData = {
